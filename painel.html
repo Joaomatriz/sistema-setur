@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Detalhamento de Itens</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">GDF</div>
+            <div class="header-text">
+                <h1>Painel Administrativo</h1>
+                <p>Secretaria de Turismo</p>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <div class="user-avatar">JR</div>
+                <span>João Rodrigues</span>
+            </div>
+            <button class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="page-header">
+            <h2>Comprovação e Detalhamento de Itens</h2>
+            <p>Detalhe e comprove a execução dos itens do Plano de Trabalho.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>24</h3>
+                    <p>Itens Planejados</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>15</h3>
+                    <p>Itens Detalhados</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>9</h3>
+                    <p>Itens Pendentes</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>2</h3>
+                    <p>Itens em Revisão</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="register">
+                <i class="fas fa-plus"></i> Detalhar Item
+            </button>
+            <button class="tab" data-tab="list">
+                <i class="fas fa-list"></i> Lista de Itens
+            </button>
+        </div>
+
+        <div class="tab-content active" id="register">
+            <div class="card">
+                <form id="detalhamentoForm" data-min-fotos="1" data-max-fotos="20">
+                    
+                    <div class="card-header">
+                        <h3>Detalhes do Item de Serviço</h3>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="itemCode">Código do Item (Plano de Trabalho) *</label>
+                            <input type="text" id="itemCode" required placeholder="Ex: 1.1.6">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="un">Unidade de Medida:</label>
+                            <input type="text" id="un" readonly placeholder="M² / DIÁRIA / UN">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="qtdItem">Quantidade Planejada:</label>
+                            <input type="text" id="qtdItem" readonly placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="form-grid full">
+                        <div class="form-group">
+                            <label for="description">Descrição do Item no Plano de Trabalho:</label>
+                            <textarea id="description" readonly placeholder="A descrição completa será carregada aqui..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="vlrUnit">Valor Unitário (R$):</label>
+                            <input type="text" id="vlrUnit" readonly placeholder="R$ 0,00">
+                        </div>
+                        <div class="form-group">
+                            <label for="vlrTotal">Valor Total (R$):</label>
+                            <input type="text" id="vlrTotal" readonly placeholder="R$ 0,00">
+                        </div>
+                    </div>
+
+                    <div class="card-header" style="margin-top: 32px;">
+                        <h3>Comprovação Fotográfica</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            Fotos de Comprovação 
+                            <small style="margin-left: 10px; font-weight: 400;">(Mín: <span id="minFotos">1</span> / Máx: <span id="maxFotos">20</span>)</small>
+                        </label>
+                        
+                        <div id="uploadArea" class="upload-area">
+                            <i class="fas fa-camera"></i>
+                            <p>Arraste e solte suas fotos aqui ou <strong>Clique para selecionar</strong></p>
+                            <small>Apenas arquivos de imagem (JPEG, PNG). O sistema validará a quantidade mínima e máxima.</small>
+                            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                        </div>
+                    </div>
+
+                    <div id="imagePreview" class="image-preview"></div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary"><i class="fas fa-times"></i> Limpar / Cancelar</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Salvar Detalhamento</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="tab-content" id="list">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Itens Detalhados</h3>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button id="btnGerarPDF" class="btn btn-success"><i class="fas fa-file-pdf"></i> Gerar Relatório PDF</button>
+                        <input type="text" placeholder="Buscar por código ou descrição...">
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="eventsTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">Foto</th>
+                                <th>Item / Descrição</th>
+                                <th>Unidade</th>
+                                <th>Data Cadastro</th>
+                                <th>Qtd. Total</th>
+                                <th>Status</th>
+                                <th style="width: 120px;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script src="js/painel.js"></script> 
+</body>
+</html>
